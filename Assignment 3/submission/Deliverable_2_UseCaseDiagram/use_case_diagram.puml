@@ -1,0 +1,29 @@
+@startuml Library Management System - Use Case Diagram
+
+left to right direction
+
+actor Librarian
+actor Member
+actor System
+
+rectangle "Library Management System" {
+  usecase "Add Book" as UC1
+  usecase "Search Book" as UC2
+  usecase "Borrow Book" as UC3
+  usecase "Return Book" as UC4
+  usecase "Manage Account" as UC5
+  usecase "Track Due Dates" as UC6
+  usecase "Generate Reports" as UC7
+}
+
+Librarian --> UC1
+Librarian --> UC2
+Librarian --> UC5
+Member --> UC2
+Member --> UC3
+Member --> UC4
+System --> UC6
+System --> UC7
+
+@enduml
+

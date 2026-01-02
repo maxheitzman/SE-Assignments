@@ -1,0 +1,45 @@
+digraph UseCaseDiagram {
+    // Define actors
+    Customer [shape=box, style=filled, fillcolor=lightblue, label="Customer"];
+    RestaurantOwner [shape=box, style=filled, fillcolor=lightgreen, label="Restaurant Owner"];
+    
+    // Define use cases
+    BrowseRestaurants [shape=ellipse, style=filled, fillcolor=white, label="Browse Restaurants"];
+    ViewMenu [shape=ellipse, style=filled, fillcolor=white, label="View Menu"];
+    PlaceOrder [shape=ellipse, style=filled, fillcolor=white, label="Place Order"];
+    MakePayment [shape=ellipse, style=filled, fillcolor=white, label="Make Payment"];
+    UpdateMenu [shape=ellipse, style=filled, fillcolor=white, label="Update Menu"];
+    ViewOrders [shape=ellipse, style=filled, fillcolor=white, label="View Incoming Orders"];
+    NotifyCustomer [shape=ellipse, style=filled, fillcolor=white, label="Notify Customer"];
+    
+    // Customer use cases
+    Customer -> BrowseRestaurants;
+    Customer -> ViewMenu;
+    Customer -> PlaceOrder;
+    Customer -> MakePayment;
+    
+    // Restaurant Owner use cases
+    RestaurantOwner -> UpdateMenu;
+    RestaurantOwner -> ViewOrders;
+    
+    // System use cases (include relationships)
+    PlaceOrder -> MakePayment [style=dashed, label="<<include>>"];
+    PlaceOrder -> NotifyCustomer [style=dashed, label="<<include>>"];
+    ViewOrders -> NotifyCustomer [style=dashed, label="<<include>>"];
+    
+    // System boundary
+    subgraph cluster_system {
+        label="Food Ordering System";
+        style=filled;
+        fillcolor=lightyellow;
+        
+        BrowseRestaurants;
+        ViewMenu;
+        PlaceOrder;
+        MakePayment;
+        UpdateMenu;
+        ViewOrders;
+        NotifyCustomer;
+    }
+}
+

@@ -1,0 +1,20 @@
+Assignment 3 - Team Information
+
+Team Members:
+-----------
+Name: [Your Name]
+R#: [Your R#]
+Contribution: [What you did - e.g., "Created all Python scripts, took screenshots, wrote report"]
+
+[If working in a team, add more members below]
+Name: [Team Member 2 Name]
+R#: [R#]
+Contribution: [Their contribution]
+
+Name: [Team Member 3 Name]  
+R#: [R#]
+Contribution: [Their contribution]
+
+---
+Note: If working solo, just list yourself.
+

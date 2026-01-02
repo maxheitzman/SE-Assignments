@@ -1,0 +1,118 @@
+@startuml
+class Customer {
+  - customerId : Integer
+  - name : String
+  - email : String
+  - phoneNumber : String
+  + searchMovie(title: String) : List<Movie>
+  + viewShowtimes(movieId: Integer) : List<Showtime>
+  + selectSeat(showtimeId: Integer, seatNumber: Integer) : Seat
+  + processPayment(ticketId: Integer, paymentMethod: String) : Payment
+}
+
+class Movie {
+  - movieId : Integer
+  - title : String
+  - genre : String
+  - rating : Double
+  - duration : Integer
+  - releaseDate : Date
+  + getShowtimes() : List<Showtime>
+}
+
+class Theater {
+  - theaterId : Integer
+  - name : String
+  - location : String
+  - capacity : Integer
+  + getShowtimes(movieId: Integer) : List<Showtime>
+}
+
+class Showtime {
+  - showtimeId : Integer
+  - date : Date
+  - startTime : Time
+  - endTime : Time
+  - availableSeats : Integer
+  + getAvailableSeats() : List<Seat>
+  + reserveSeat(seatNumber: Integer) : Boolean
+}
+
+class Seat {
+  - seatId : Integer
+  - seatNumber : String
+  - rowNumber : Integer
+  - status : SeatStatus {Available, OnHold, Booked}
+  - holdExpiryTime : DateTime
+  + holdSeat(customerId: Integer, duration: Integer) : Boolean
+  + releaseHold() : void
+  + bookSeat() : Boolean
+}
+
+enum SeatStatus {
+  Available
+  OnHold
+  Booked
+}
+
+class Ticket {
+  - ticketId : Integer
+  - purchaseDate : DateTime
+  - price : Double
+  - ticketNumber : String
+  + generateConfirmation() : String
+}
+
+class Payment {
+  - paymentId : Integer
+  - amount : Double
+  - method : String {CreditCard, DebitCard, Cash}
+  - status : PaymentStatus {Pending, Success, Failed}
+  - transactionDate : DateTime
+  + processPayment() : PaymentStatus
+  + refund() : Boolean
+}
+
+enum PaymentStatus {
+  Pending
+  Success
+  Failed
+}
+
+class BookingSystem {
+  - movies : List<Movie>
+  - theaters : List<Theater>
+  - customers : List<Customer>
+  - activeHolds : Map<Integer, Seat>
+  + searchMovies(query: String) : List<Movie>
+  + createShowtime(movieId: Integer, theaterId: Integer, dateTime: DateTime) : Showtime
+  + holdSeat(showtimeId: Integer, seatNumber: String, customerId: Integer) : Boolean
+  + processBooking(ticketId: Integer, paymentInfo: Payment) : Boolean
+  + releaseExpiredHolds() : void
+}
+
+' Relationships
+Customer "1" --> "*" Ticket : purchases
+Customer "1" --> "*" Payment : makes
+
+Movie "1" --> "*" Showtime : scheduled for
+Theater "1" --> "*" Showtime : hosts
+
+Showtime "1" --> "*" Seat : contains
+Showtime "1" --> "*" Ticket : generates
+
+Seat "1" --> "0..1" Ticket : booked in
+Seat --> SeatStatus : has status
+
+Ticket "1" --> "1" Payment : requires
+Payment --> PaymentStatus : has status
+
+BookingSystem "1" --> "*" Movie : manages
+BookingSystem "1" --> "*" Theater : manages
+BookingSystem "1" --> "*" Showtime : creates
+BookingSystem "1" --> "*" Customer : serves
+
+note right of Seat : Seat lifecycle:\nAvailable → OnHold → Booked
+note right of Payment : Payment can fail,\nreleasing seat hold
+@enduml
+

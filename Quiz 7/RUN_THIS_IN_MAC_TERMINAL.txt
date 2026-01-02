@@ -1,0 +1,10 @@
+Copy and paste these commands ONE BY ONE into your Mac Terminal:
+
+cd "/Users/maxheitzman/Desktop/FINAL SEMESTER (FALL 2025)/SE/Quiz 7"
+
+source venv/bin/activate
+
+python quiz7_execute.py
+
+
+Then take a screenshot of the output showing "Max Heitzman"

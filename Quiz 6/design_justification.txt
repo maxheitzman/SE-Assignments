@@ -1,0 +1,99 @@
+JUSTIFICATION: Why the Manual Use Case Design is Better
+=======================================================
+Author: Max Heitzman
+Date: October 17, 2025
+
+COMPARISON ANALYSIS:
+===================
+
+AGENT-GENERATED DESIGN ISSUES:
+------------------------------
+
+1. **Incorrect UML Notation**: The agent-generated diagram uses incorrect syntax and relationships:
+   - Uses `->>` instead of proper association lines
+   - Missing proper actor representation (should be stick figures or boxes)
+   - Incorrect use of `--|-->` notation
+   - No proper system boundary definition
+
+2. **Missing Key Use Cases**: The agent missed several important use cases:
+   - Track Order (essential for customer experience)
+   - Manage Restaurant (broader restaurant management)
+   - No proper separation of payment processing
+
+3. **Poor Relationship Modeling**: 
+   - No proper include/extend relationships
+   - Missing external system actors (Payment Gateway)
+   - No clear system boundaries
+
+4. **Incomplete Actor Identification**:
+   - Missing Payment Gateway as external actor
+   - No clear distinction between primary and secondary actors
+
+MANUAL DESIGN IMPROVEMENTS:
+===========================
+
+1. **Proper UML Conventions**:
+   - Correct actor representation using boxes
+   - Proper use case ellipses
+   - Correct association lines (solid lines)
+   - Proper include/extend relationships with dashed/dotted lines
+
+2. **Complete Use Case Coverage**:
+   - Added "Track Order" for better customer experience
+   - Added "Manage Restaurant" for comprehensive restaurant management
+   - Separated payment processing properly
+   - Added "Process Order" for restaurant workflow
+
+3. **Better Relationship Modeling**:
+   - Clear include relationships: PlaceOrder includes MakePayment and TrackOrder
+   - Proper extend relationships: ViewMenu extends BrowseRestaurants
+   - External system integration with Payment Gateway
+
+4. **Improved System Architecture**:
+   - Clear system boundary definition
+   - Separation of internal and external systems
+   - Better actor categorization (primary, secondary, external)
+
+5. **Enhanced User Experience Flow**:
+   - Complete order lifecycle from browsing to notification
+   - Better restaurant management capabilities
+   - Proper payment integration
+
+TECHNICAL IMPROVEMENTS:
+======================
+
+1. **Scalability**: The manual design considers future enhancements and extensions
+2. **Maintainability**: Clear separation of concerns and proper UML notation
+3. **Completeness**: Covers all aspects mentioned in the scenario
+4. **Standards Compliance**: Follows UML 2.0 use case diagram standards
+
+BUSINESS VALUE IMPROVEMENTS:
+============================
+
+1. **Customer Experience**: 
+   - Order tracking capability
+   - Better notification system
+   - Complete payment flow
+
+2. **Restaurant Management**:
+   - Comprehensive restaurant management
+   - Better order processing workflow
+   - Clear separation of responsibilities
+
+3. **System Integration**:
+   - Proper external system integration
+   - Better payment processing
+   - Scalable architecture
+
+CONCLUSION:
+===========
+
+The manual design is significantly better because it:
+- Follows proper UML conventions and standards
+- Provides complete coverage of the business scenario
+- Includes proper relationships and system boundaries
+- Considers user experience and business requirements
+- Is more maintainable and scalable
+- Provides better technical foundation for implementation
+
+The agent-generated design, while functional, lacks the depth, accuracy, and completeness required for a professional software engineering project. The manual design demonstrates proper understanding of UML modeling principles and provides a solid foundation for system development.

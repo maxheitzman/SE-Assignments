@@ -1,0 +1,15 @@
+@startuml Add Book Sequence Diagram
+
+actor "Librarian" as l
+participant "Library Catalog" as cat
+participant "Inventory" as inv
+participant "Book" as b
+
+l -> cat: Add Book
+cat --> inv: Check if book exists
+inv --> b: Create new book entry
+b --> cat: Book added
+cat --> l: Confirmation
+
+@enduml
+

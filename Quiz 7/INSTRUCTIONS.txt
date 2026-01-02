@@ -1,0 +1,140 @@
+========================================
+QUIZ 7 - MULTI-AGENT TEAM SETUP
+========================================
+
+✅ SETUP IS COMPLETE!
+AutoGen Studio is running at: http://127.0.0.1:8081
+
+========================================
+YOUR NEXT STEPS (FOLLOW THESE IN ORDER):
+========================================
+
+STEP 1: Open AutoGen Studio
+----------------------------
+Open your web browser and go to:
+    http://127.0.0.1:8081
+
+
+STEP 2: Create a New Team
+---------------------------
+In the AutoGen Studio UI:
+1. Click "Team Builder" in the left sidebar
+2. Click the "+ New Team" button
+   (This creates a new team automatically)
+
+
+STEP 3: Switch to JSON View
+-----------------------------
+1. Find the toggle button near the top
+2. Toggle from "Visual Builder" to "View JSON"
+   (This switches the interface to JSON editing mode)
+
+
+STEP 4: Import Team Configuration
+----------------------------------
+1. Open the file "design-code-execute.json" in this folder
+2. Select ALL the contents (Cmd+A or Ctrl+A)
+3. Copy it (Cmd+C or Ctrl+C)
+4. Go back to the AutoGen Studio browser window
+5. Select ALL text in the JSON editor
+6. Paste the copied JSON (Cmd+V or Ctrl+V)
+7. Click the "Save" button (floppy disk icon)
+
+
+STEP 5: Test the Team
+----------------------
+1. Click "Playground" in the left sidebar
+2. Click "+ New Session"
+3. Select "Design Code Execute Team" from the dropdown
+4. In the message input box, type:
+   
+   Design a simple to-do list application where a user can 
+   add new tasks, view all tasks, and mark a task as complete.
+   
+5. Click the Send button (right arrow)
+6. Watch the 3 agents work together!
+
+
+========================================
+ALTERNATIVE: Run via Python Script
+========================================
+
+Instead of using the UI, you can run it programmatically:
+
+1. Open Terminal/Command Prompt
+2. Navigate to Quiz 7 folder:
+   cd "/Users/maxheitzman/Desktop/FINAL SEMESTER (FALL 2025)/SE/Quiz 7"
+3. Activate virtual environment:
+   source venv/bin/activate
+4. Run the script:
+   python runnableScript.py
+
+
+========================================
+TEAM ARCHITECTURE
+========================================
+
+Your team has 3 specialized agents:
+
+1. Diagrammer Agent
+   - Generates use case diagrams
+   - Uses Mermaid format or text
+   - Based on your specification
+
+2. Coder Agent
+   - Writes complete Python code
+   - Implements the application
+   - Creates runnable code
+
+3. Executor Agent
+   - Runs the Python code
+   - Uses code execution tool
+   - Reports results and errors
+
+
+========================================
+USEFUL COMMANDS
+========================================
+
+Stop AutoGen Studio:
+    pkill -f autogenstudio
+
+Restart AutoGen Studio:
+    ./start_autogenstudio.sh
+
+Check if running:
+    ps aux | grep autogenstudio | grep -v grep
+
+
+========================================
+FILES REFERENCE
+========================================
+
+- design-code-execute.json   → Team configuration (IMPORT THIS)
+- runnableScript.py          → Python script alternative
+- README.md                  → Full documentation
+- QUICK_START.md             → Quick reference
+- SETUP_COMPLETE.md          → What was done
+
+
+========================================
+TROUBLESHOOTING
+========================================
+
+If AutoGen Studio is not accessible:
+1. Check if it's running: ps aux | grep autogenstudio
+2. Restart it: ./start_autogenstudio.sh
+3. Check the log: cat autogenstudio.log
+
+If Ollama errors occur:
+1. Ensure Ollama is running: ollama serve
+2. Check model exists: ollama list | grep llama3.2
+3. Pull model if needed: ollama pull llama3.2
+
+
+========================================
+READY FOR YOUR QUIZ!
+========================================
+
+You're all set! Follow the steps above to import and test
+your multi-agent team. Good luck with Quiz 7!

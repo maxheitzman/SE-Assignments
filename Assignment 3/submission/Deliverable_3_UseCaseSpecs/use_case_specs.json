@@ -1,0 +1,85 @@
+[
+  {
+    "use_case_name": "Add Book",
+    "actors": ["Librarian"],
+    "preconditions": {
+      "book_title": ""
+    },
+    "main_flow": [
+      "The librarian clicks the \"Add Book\" button.",
+      "A dialog box appears with fields for book title, author, and ISBN.",
+      "The librarian fills in the required fields and clicks 'Save Changes'.",
+      "The new book is added to the catalog."
+    ],
+    "alternative_flows": [],
+    "postconditions": {
+      "book_title": "The Book Title"
+    },
+    "exceptions": []
+  },
+  {
+    "use_case_name": "Search Book",
+    "actors": ["Librarian"],
+    "preconditions": {
+      "book_title": ""
+    },
+    "main_flow": [
+      "The librarian searches for a book by its title.",
+      "A list of matching books appears on the screen."
+    ],
+    "alternative_flows": [],
+    "postconditions": {
+      "book_title": "The Book Title"
+    },
+    "exceptions": []
+  },
+  {
+    "use_case_name": "Borrow Book",
+    "actors": ["Library Member"],
+    "preconditions": {
+      "book_title": ""
+    },
+    "main_flow": [
+      "The member searches for a book and selects 'Borrow'.",
+      "A dialog box appears with due date options."
+    ],
+    "alternative_flows": [],
+    "postconditions": {
+      "due_date": "The Due Date"
+    },
+    "exceptions": []
+  },
+  {
+    "use_case_name": "Return Book",
+    "actors": ["Library Member"],
+    "preconditions": {
+      "book_title": ""
+    },
+    "main_flow": [
+      "The member returns a book.",
+      "A confirmation message appears on the screen."
+    ],
+    "alternative_flows": [],
+    "postconditions": {
+      "message": "Book returned successfully."
+    },
+    "exceptions": []
+  },
+  {
+    "use_case_name": "Manage Members",
+    "actors": ["Librarian"],
+    "preconditions": {
+      "member_id": ""
+    },
+    "main_flow": [
+      "The librarian views a member's account.",
+      "A summary of the member's borrowing history appears on the screen."
+    ],
+    "alternative_flows": [],
+    "postconditions": {
+      "member_account": "The Member Account Information"
+    },
+    "exceptions": []
+  }
+]
+

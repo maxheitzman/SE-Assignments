@@ -1,0 +1,1 @@
+System().search_movie(); System().view_showtimes("Movie1"); Seat(101).select_seat(101); System().hold_seat(101); System().book_ticket(1, 101, "Cash")

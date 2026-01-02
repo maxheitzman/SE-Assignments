@@ -1,0 +1,73 @@
+{
+  "classes": [
+    {
+      "name": "Book",
+      "attributes": [
+        {"name": "title", "type": "string", "description": "book title"},
+        {"name": "author", "type": "string", "description": "book author"},
+        {"name": "isbn", "type": "string", "description": "book ISBN"},
+        {"name": "publicationDate", "type": "date", "description": "book publication date"}
+      ],
+      "methods": [
+        {"name": "toString", "returnType": "string", "description": "returns a string representation of the book"}
+      ]
+    },
+    {
+      "name": "Member",
+      "attributes": [
+        {"name": "id", "type": "integer", "description": "unique member ID"},
+        {"name": "name", "type": "string", "description": "member name"},
+        {"name": "email", "type": "string", "description": "member email"},
+        {"name": "borrowingHistory", "type": "List<BorrowingRecord>", "description": "member borrowing history"}
+      ],
+      "methods": [
+        {"name": "toString", "returnType": "string", "description": "returns a string representation of the member"},
+        {"name": "borrowBook", "parameters": [{"name": "book", "type": "Book"}], "returnType": "void", "description": "borrows a book from the catalog"}
+      ]
+    },
+    {
+      "name": "Librarian",
+      "attributes": [
+        {"name": "id", "type": "integer", "description": "unique librarian ID"},
+        {"name": "name", "type": "string", "description": "librarian name"},
+        {"name": "email", "type": "string", "description": "librarian email"},
+        {"name": "inventory", "type": "Inventory", "description": "library inventory"}
+      ],
+      "methods": [
+        {"name": "toString", "returnType": "string", "description": "returns a string representation of the librarian"},
+        {"name": "addBook", "parameters": [{"name": "book", "type": "Book"}], "returnType": "void", "description": "adds a book to the library catalog"}
+      ]
+    },
+    {
+      "name": "BorrowingRecord",
+      "attributes": [
+        {"name": "id", "type": "integer", "description": "unique borrowing record ID"},
+        {"name": "book", "type": "Book", "description": "borrowed book"},
+        {"name": "member", "type": "Member", "description": "member who borrowed the book"},
+        {"name": "dueDate", "type": "date", "description": "due date for the book"},
+        {"name": "returnDate", "type": "date", "description": "return date for the book, if applicable"}
+      ],
+      "methods": [
+        {"name": "toString", "returnType": "string", "description": "returns a string representation of the borrowing record"}
+      ]
+    },
+    {
+      "name": "Inventory",
+      "attributes": [
+        {"name": "books", "type": "List<Book>", "description": "books in the library inventory"}
+      ],
+      "methods": [
+        {"name": "toString", "returnType": "string", "description": "returns a string representation of the inventory"}
+      ]
+    }
+  ],
+  "relationships": [
+    {"from": "Librarian", "to": "Book", "type": "one-to-many", "description": "A librarian can manage multiple books"},
+    {"from": "Member", "to": "BorrowingRecord", "type": "one-to-many", "description": "A member has borrowing history"},
+    {"from": "BorrowingRecord", "to": "Member", "type": "many-to-one", "description": "A borrowing record belongs to one member"},
+    {"from": "BorrowingRecord", "to": "Book", "type": "many-to-one", "description": "A borrowing record references one book"},
+    {"from": "Librarian", "to": "Inventory", "type": "one-to-one", "description": "A librarian manages one inventory"},
+    {"from": "Inventory", "to": "Book", "type": "one-to-many", "description": "An inventory contains multiple books"}
+  ]
+}
+

@@ -1,0 +1,10 @@
+@startuml
+participant Customer
+participant System
+
+Customer -> System: ViewShowtimes
+System --> Customer: Showtime Schedule
+Customer -> System: Request showtime details
+System --> Customer: Showtime Details
+@enduml
+

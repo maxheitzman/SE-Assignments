@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# AutoGen Data
+my-autogen-data/
+*.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# ZIP files (unless they're submissions)
+*.zip
+!*Submission*.zip
+
+# PDFs (keep assignment PDFs, ignore generated ones if needed)
+# Uncomment if you want to exclude PDFs:
+# *.pdf
+
+# Images (keep screenshots, ignore temporary images)
+# Uncomment if you want to exclude images:
+# *.png
+# *.jpg
+# *.jpeg
+
+# Node modules (if any)
+node_modules/
+
+# Environment variables
+.env
+.env.local
+

@@ -1,0 +1,8 @@
+Library Management System
+
+A system where librarians can add books to the catalog, search for books, 
+and manage book inventory. Library members can search for books, borrow books, 
+return books, and view their borrowing history. The system tracks due dates 
+and automatically calculates late fees. Librarians can manage member accounts, 
+view all borrowing records, and generate reports on book usage.
+

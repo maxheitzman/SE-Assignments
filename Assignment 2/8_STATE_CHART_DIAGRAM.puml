@@ -1,0 +1,15 @@
+@startuml
+[*] --> Available
+
+state Available : Available in the cinema
+
+state OnHold : Seat is on hold for customer
+
+state Booked : Seat booked by customer
+
+Available --> OnHold : Hold Requested
+OnHold --> Booked : Payment Successful
+OnHold --> Available : Payment Fails\nor Hold Expires
+Booked --> [*]
+@enduml
+

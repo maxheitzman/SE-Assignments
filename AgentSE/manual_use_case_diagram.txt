@@ -1,0 +1,84 @@
+digraph ManualUseCaseDiagram {
+    // Define actors with proper UML stick figure representation
+    Customer [shape=box, style=filled, fillcolor=lightblue, label="Customer"];
+    RestaurantOwner [shape=box, style=filled, fillcolor=lightgreen, label="Restaurant Owner"];
+    PaymentGateway [shape=box, style=filled, fillcolor=lightcoral, label="Payment Gateway"];
+    
+    // Define use cases with proper ellipse shape
+    BrowseRestaurants [shape=ellipse, style=filled, fillcolor=white, label="Browse Restaurants"];
+    ViewMenu [shape=ellipse, style=filled, fillcolor=white, label="View Menu"];
+    PlaceOrder [shape=ellipse, style=filled, fillcolor=white, label="Place Order"];
+    MakePayment [shape=ellipse, style=filled, fillcolor=white, label="Make Payment"];
+    TrackOrder [shape=ellipse, style=filled, fillcolor=white, label="Track Order"];
+    UpdateMenu [shape=ellipse, style=filled, fillcolor=white, label="Update Menu"];
+    ViewOrders [shape=ellipse, style=filled, fillcolor=white, label="View Incoming Orders"];
+    ProcessOrder [shape=ellipse, style=filled, fillcolor=white, label="Process Order"];
+    NotifyCustomer [shape=ellipse, style=filled, fillcolor=white, label="Notify Customer"];
+    ManageRestaurant [shape=ellipse, style=filled, fillcolor=white, label="Manage Restaurant"];
+    
+    // Customer use cases
+    Customer -> BrowseRestaurants;
+    Customer -> ViewMenu;
+    Customer -> PlaceOrder;
+    Customer -> MakePayment;
+    Customer -> TrackOrder;
+    
+    // Restaurant Owner use cases
+    RestaurantOwner -> UpdateMenu;
+    RestaurantOwner -> ViewOrders;
+    RestaurantOwner -> ProcessOrder;
+    RestaurantOwner -> ManageRestaurant;
+    
+    // Payment Gateway use cases
+    PaymentGateway -> MakePayment;
+    
+    // Include relationships (dashed arrows)
+    PlaceOrder -> MakePayment [style=dashed, label="<<include>>"];
+    PlaceOrder -> TrackOrder [style=dashed, label="<<include>>"];
+    ProcessOrder -> NotifyCustomer [style=dashed, label="<<include>>"];
+    
+    // Extend relationships (dotted arrows)
+    ViewMenu -> BrowseRestaurants [style=dotted, label="<<extend>>"];
+    TrackOrder -> NotifyCustomer [style=dotted, label="<<extend>>"];
+    
+    // System boundary with proper labeling
+    subgraph cluster_system {
+        label="Food Ordering Mobile Application System";
+        style=filled;
+        fillcolor=lightyellow;
+        fontsize=12;
+        
+        BrowseRestaurants;
+        ViewMenu;
+        PlaceOrder;
+        MakePayment;
+        TrackOrder;
+        UpdateMenu;
+        ViewOrders;
+        ProcessOrder;
+        NotifyCustomer;
+        ManageRestaurant;
+    }
+    
+    // External system boundary
+    subgraph cluster_external {
+        label="External Systems";
+        style=filled;
+        fillcolor=lightgray;
+        fontsize=10;
+        
+        PaymentGateway;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,190 @@
+{
+  "provider": "autogen_agentchat.teams.RoundRobinGroupChat",
+  "component_type": "team",
+  "version": 1,
+  "component_version": 1,
+  "description": "A Three AssistantAgent system: first agent for generating a use case diagram; second agent for generating Python code; third agent for executing generated python code; based on a single user given specification.",
+  "label": "Design Code Execute Team",
+  "config": {
+    "participants": [
+      {
+        "provider": "autogen_agentchat.agents.AssistantAgent",
+        "component_type": "agent",
+        "version": 1,
+        "component_version": 1,
+        "description": "An expert in UML and software design, responsible for generating a use case diagram from specifications.",
+        "label": "Diagrammer",
+        "config": {
+          "name": "Diagrammer",
+          "model_client": {
+            "provider": "autogen_ext.models.ollama.OllamaChatCompletionClient",
+            "component_type": "model",
+            "version": 1,
+            "component_version": 1,
+            "description": "Chat completion client for Ollama hosted models.",
+            "label": "OllamaChatCompletionClient",
+            "config": {
+              "model": "llama3.2",
+              "api_key": ""
+            }
+          },
+          "model_context": {
+            "provider": "autogen_core.model_context.UnboundedChatCompletionContext",
+            "component_type": "chat_completion_context",
+            "version": 1,
+            "component_version": 1,
+            "description": "An unbounded chat completion context that keeps a view of the all the messages.",
+            "label": "UnboundedChatCompletionContext",
+            "config": {}
+          },
+          "description": "Agent for generating system designs and diagrams.",
+          "system_message": "You are the Diagrammer. Your task is to generate a use case diagram (preferably in **Mermaid format** but text is acceptable) based on the user's specification. **Do NOT write any code**. Pass the diagram result to the next agent.",
+          "model_client_stream": false,
+          "reflect_on_tool_use": false,
+          "tool_call_summary_format": "{result}",
+          "metadata": {},
+          "tools": []
+        }
+      },
+      {
+        "provider": "autogen_agentchat.agents.AssistantAgent",
+        "component_type": "agent",
+        "version": 1,
+        "component_version": 1,
+        "description": "A senior Python developer who implements code based on specifications and diagrams.",
+        "label": "Coder",
+        "config": {
+          "name": "Coder",
+          "model_client": {
+            "provider": "autogen_ext.models.ollama.OllamaChatCompletionClient",
+            "component_type": "model",
+            "version": 1,
+            "component_version": 1,
+            "description": "Chat completion client for Ollama hosted models.",
+            "label": "OllamaChatCompletionClient",
+            "config": {
+              "model": "llama3.2",
+              "api_key": ""
+            }
+          },
+          "model_context": {
+            "provider": "autogen_core.model_context.UnboundedChatCompletionContext",
+            "component_type": "chat_completion_context",
+            "version": 1,
+            "component_version": 1,
+            "description": "An unbounded chat completion context that keeps a view of the all the messages.",
+            "label": "UnboundedChatCompletionContext",
+            "config": {}
+          },
+          "description": "Agent for writing and implementing Python code.",
+          "system_message": "You are the Coder. Your task is to write a complete, runnable **Python code** implementation for the system described in the initial specification and/or the diagram provided by the Diagrammer. Pass the complete code block to the next agent. Do NOT say TERMINATE.",
+          "model_client_stream": false,
+          "reflect_on_tool_use": false,
+          "tool_call_summary_format": "{result}",
+          "metadata": {},
+          "tools": []
+        }
+      },
+      {
+        "provider": "autogen_agentchat.agents.AssistantAgent",
+        "component_type": "agent",
+        "version": 1,
+        "component_version": 1,
+        "description": "A system agent (with python code execution tool), responsible for running code and reporting the results.",
+        "label": "Executor",
+        "config": {
+          "name": "Executor",
+          "model_client": {
+            "provider": "autogen_ext.models.ollama.OllamaChatCompletionClient",
+            "component_type": "model",
+            "version": 1,
+            "component_version": 1,
+            "description": "Chat completion client for Ollama hosted models.",
+            "label": "OllamaChatCompletionClient",
+            "config": {
+              "model": "llama3.2",
+              "api_key": ""
+            }
+          },
+          "model_context": {
+            "provider": "autogen_core.model_context.UnboundedChatCompletionContext",
+            "component_type": "chat_completion_context",
+            "version": 1,
+            "component_version": 1,
+            "description": "An unbounded chat completion context that keeps a view of the all the messages.",
+            "label": "UnboundedChatCompletionContext",
+            "config": {}
+          },
+          "description": "An agent that provides assistance with ability to use tools.",
+          "system_message": "You are the Executor. Your task is to **execute the Python code** provided by the Coder using the available tool. Analyze the output and report the results, including any errors, to the group. When the execution and reporting are complete, and ONLY then, say **TERMINATE**.",
+          "model_client_stream": false,
+          "reflect_on_tool_use": true,
+          "tool_call_summary_format": "{result}",
+          "metadata": {},
+          "tools": [
+            {
+              "provider": "autogen_ext.tools.code_execution.PythonCodeExecutionTool",
+              "component_type": "tool",
+              "version": 1,
+              "component_version": 1,
+              "description": "A tool that executes Python code in a local environment.",
+              "label": "Python Code Execution Tool",
+              "config": {
+                "executor": {
+                  "provider": "autogen_ext.code_executors.local.LocalCommandLineCodeExecutor",
+                  "component_type": "code_executor",
+                  "version": 1,
+                  "component_version": 1,
+                  "description": "A code executor class that executes code through a local command line\nenvironment.",
+                  "label": "LocalCommandLineCodeExecutor",
+                  "config": {
+                    "timeout": 360,
+                    "work_dir": ".coding",
+                    "functions_module": "functions"
+                  }
+                },
+                "description": "Execute Python code blocks.",
+                "name": "Python_Code_Execution_Tool"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "termination_condition": {
+      "provider": "autogen_agentchat.base.OrTerminationCondition",
+      "component_type": "termination",
+      "version": 1,
+      "component_version": 1,
+      "label": "OrTerminationCondition",
+      "config": {
+        "conditions": [
+          {
+            "provider": "autogen_agentchat.conditions.TextMentionTermination",
+            "component_type": "termination",
+            "version": 1,
+            "component_version": 1,
+            "description": "Terminate the conversation if a specific text is mentioned.",
+            "label": "TextMentionTermination",
+            "config": {
+              "text": "TERMINATE"
+            }
+          },
+          {
+            "provider": "autogen_agentchat.conditions.MaxMessageTermination",
+            "component_type": "termination",
+            "version": 1,
+            "component_version": 1,
+            "description": "Terminate the conversation after a maximum number of messages have been exchanged.",
+            "label": "MaxMessageTermination",
+            "config": {
+              "max_messages": 10,
+              "include_agent_event": false
+            }
+          }
+        ]
+      }
+    },
+    "emit_team_events": false
+  }
+}

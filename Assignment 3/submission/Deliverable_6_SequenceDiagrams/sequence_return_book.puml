@@ -1,0 +1,26 @@
+@startuml Return Book Sequence Diagram
+
+actor "Librarian" as l
+actor "Library Member" as m
+participant "Book" as b
+participant "Library Catalog" as cat
+participant "Inventory" as inv
+participant "Due Date" as du
+participant "Late Fee" as lf
+
+m -> cat: Return Book
+cat --> inv: Check availability
+inv --> du: Get current date
+du --> b: Get due date
+b --> lf: Update late fee if overdue
+lf --> m: Send return confirmation
+
+cat --> inv: Book returned
+inv --> cat: Return successful
+
+m -> cat: Get borrowing records
+cat --> inv: Return borrowing history
+inv --> b: Return borrowed books
+
+@enduml
+

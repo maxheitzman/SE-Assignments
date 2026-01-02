@@ -1,0 +1,58 @@
+@startuml
+class "Customer" {
+  - name : String
+  - email : String
+}
+
+class "Movie" {
+  - title : String
+  - rating : Integer
+  - genre : String
+}
+
+class "Theater" {
+  - id : Integer
+  - name : String
+  - capacity : Integer
+}
+
+class "Showtime" {
+  - id : Integer
+  - movie : Movie
+  - theater : Theater
+  - time : Time
+}
+
+class "Seat" {
+  - id : Integer
+  - seatNumber : Integer
+  - showtime : Showtime
+  - isAvailable : Boolean
+}
+
+class "Ticket" {
+  - id : Integer
+  - seat : Seat
+  - paymentMethod : String
+  - price : Double
+}
+
+class "Payment" {
+  - id : Integer
+  - amount : Double
+  - method : String
+}
+
+class "System" {
+  - database : Database
+  - paymentGateway : PaymentGateway
+}
+
+Movie "1" --> "*" Showtime : has
+Theater "1" --> "*" Showtime : hosts
+Showtime "1" --> "*" Seat : contains
+Seat "1" --> "0..1" Ticket : booked by
+Ticket "1" --> "1" Payment : requires
+Customer "1" --> "*" Ticket : purchases
+@enduml
+

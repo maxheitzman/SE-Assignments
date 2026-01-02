@@ -1,0 +1,139 @@
+=== Food Ordering Use Case Analysis Agent Output ===
+Agent Name: Max Heitzman's Food Ordering Assistant
+Generated on: October 17, 2025
+==================================================
+
+DOT CODE FOR USE CASE DIAGRAM:
+===============================
+
+```dot
+graph USECASE {
+    node[shape = box];
+    
+    Customer[width=2];
+    System[width=3];
+    RestaurantOwner[width=2];
+
+    Customer ->> PlaceOrder: Place an order 
+        {Customer places an order}
+    Customer ->> ViewMenu: View menu 
+        {Customer views the menu of a specific restaurant}
+
+    System ->> ProcessPayment: Process payment
+        {The system processes the customer's payment}
+    System ->> NotifyCustomer: Notify customer when order is ready 
+        {The system notifies the customer that their order is ready}
+
+    RestaurantOwner ->> UpdateMenu: Update menu 
+        {Restaurant owner updates the menu of a specific restaurant}
+    RestaurantOwner ->> ViewOrders: View incoming orders 
+        {Restaurant owner views the incoming orders for their restaurant}
+
+    System --|--> PlaceOrder 
+        {The system places an order on behalf of the customer}
+    System --|--> ProcessPayment
+        {The system processes the payment}
+    System --|--> NotifyCustomer 
+        {The system notifies the customer that their order is ready}
+    System --|--> ViewOrders 
+        {The system retrieves orders for a specific restaurant}
+
+    Customer --|--> PlaceOrder
+        {The system uses the customer's information to place an order on their behalf}
+    RestaurantOwner --|--> UpdateMenu
+        {The system updates the menu based on the restaurant owner's input}
+
+    Customer ->> ViewMenu[restaurant = "Specific"]
+        {Customer views the menu for a specific restaurant}
+    System --|--> PlaceOrder[restaurant="Specific"]
+        {The system places an order from the customer using information about a specific restaurant}
+    RestaurantOwner ->> UpdateMenu[menu_item="New Item"]
+        {Restaurant owner updates the menu by adding a new item}
+
+    Customer ->> ViewMenu[restaurant = "Specific", menu_item="New Item"]
+        {Customer views the updated menu for a specific restaurant with the new item added}
+}
+```
+
+USE CASE SPECIFICATIONS:
+========================
+
+1. **PlaceOrder Use Case**
+   - **Precondition:** The customer has placed an order and has been authenticated.
+   - **Main Flow:**
+     1. The system receives an order from the customer through the mobile app.
+     2. The system processes the payment using the customer's credit card or mobile wallet information.
+     3. The system updates the status of the order as "processed" in the database.
+     4. The system sends a notification to the customer that their order has been processed and is ready for pickup/delivery at the specified location.
+   - **Alternative Flows:**
+     1. If the payment fails, the system displays an error message to the customer and prevents the order from being placed.
+     2. If there are any issues with the order (e.g., missing items), the system notifies the restaurant owner and asks for confirmation before completing the order.
+   - **Postcondition:** The customer's order has been successfully processed, and they have received a notification that their order is ready.
+
+2. **ViewMenu Use Case**
+   - **Precondition:** The customer has authenticated and is browsing through restaurants in the app.
+   - **Main Flow:**
+     1. The system retrieves the menu for the selected restaurant from the database.
+     2. The system displays the menu to the customer, including prices and descriptions of each item.
+   - **Alternative Flows:**
+     1. If the customer selects a specific item, the system displays additional information about that item, such as ingredients and allergens.
+     2. If the customer searches for a specific ingredient or category, the system filters the menu accordingly.
+   - **Postcondition:** The customer has viewed the menu for the selected restaurant.
+
+3. **UpdateMenu Use Case**
+   - **Precondition:** The restaurant owner has authenticated and is managing their menu in the app.
+   - **Main Flow:**
+     1. The system retrieves the current menu items from the database.
+     2. The system displays the menu to the restaurant owner, allowing them to update or remove menu items as needed.
+   - **Alternative Flows:**
+     1. If the restaurant owner adds a new item, the system updates the menu in real-time and notifies customers who have placed orders for that item.
+     2. If the restaurant owner removes an item, the system removes it from the database and notifies customers who have ordered that item.
+   - **Postcondition:** The restaurant owner has successfully updated their menu.
+
+4. **ViewIncomingOrders Use Case**
+   - **Precondition:** The restaurant owner has authenticated and is viewing incoming orders in the app.
+   - **Main Flow:**
+     1. The system retrieves a list of incoming orders from the database, sorted by time.
+     2. The system displays the list to the restaurant owner, including order details such as customer name, order items, and total cost.
+   - **Alternative Flows:**
+     1. If there are any issues with an order (e.g., missing items), the system notifies the restaurant owner and asks for confirmation before processing the order.
+     2. If the restaurant owner receives a new order, the system updates the status of the order as "received" in the database.
+   - **Postcondition:** The restaurant owner has viewed incoming orders.
+
+5. **ProcessPayment Use Case**
+   - **Precondition:** The customer has authenticated and is ready to pay for their order through the app.
+   - **Main Flow:**
+     1. The system processes the payment using the customer's credit card or mobile wallet information.
+     2. The system updates the status of the order as "paid" in the database.
+   - **Alternative Flows:**
+     1. If the payment fails, the system displays an error message to the customer and prevents the order from being processed.
+     2. If there are any issues with the payment (e.g., invalid card information), the system notifies the restaurant owner and asks for confirmation before completing the order.
+   - **Postcondition:** The customer's payment has been successfully processed, and their order status has been updated.
+
+6. **NotifyCustomer Use Case**
+   - **Precondition:** The customer has authenticated and is ready to receive notifications about their order through the app.
+   - **Main Flow:**
+     1. The system retrieves the current status of the customer's order from the database.
+     2. If the order is ready, the system sends a notification to the customer via push or email, including details such as pickup/delivery location and time.
+   - **Alternative Flows:**
+     1. If there are any issues with the order (e.g., missing items), the system notifies the restaurant owner and asks for confirmation before sending the notification to the customer.
+     2. If the customer is not available, the system stores the notification for later delivery.
+   - **Postcondition:** The customer has received a notification about their order status.
+
+ACTOR IDENTIFICATION:
+=====================
+
+1. **Customer** - Primary actor who uses the mobile app to browse restaurants, view menus, place orders, and make payments.
+
+2. **Restaurant Owner** - Secondary actor who manages their restaurant's menu and views incoming orders through the system.
+
+3. **System** - The mobile application system that processes orders, handles payments, and manages notifications.
+
+RELATIONSHIPS:
+==============
+
+- Customer interacts with the system to place orders, view menus, and make payments
+- Restaurant Owner interacts with the system to update menus and view incoming orders
+- System processes payments, manages orders, and sends notifications
+- System acts as an intermediary between Customer and Restaurant Owner interactions
+

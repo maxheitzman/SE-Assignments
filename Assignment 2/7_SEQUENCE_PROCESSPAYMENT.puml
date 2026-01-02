@@ -1,0 +1,13 @@
+@startuml
+participant Customer
+participant System
+participant Payment
+
+Customer -> System: HoldSeat
+System --> Customer: Seat Confirmation
+Customer -> System: ProcessPayment
+System -> Payment: Payment processing
+Payment --> System: Payment result
+System --> Customer: Payment confirmation
+@enduml
+

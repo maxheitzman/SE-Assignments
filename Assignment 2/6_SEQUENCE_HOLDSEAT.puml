@@ -1,0 +1,10 @@
+@startuml
+participant Customer
+participant System
+
+Customer -> System: SelectSeat
+System --> Customer: Seat Availability
+Customer -> System: HoldSeat
+System --> Customer: Seat Confirmation
+@enduml
+

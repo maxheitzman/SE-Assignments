@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1061pt" height="331pt" viewBox="0.00 0.00 1061.00 331.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 327)">
+<title>ManualUseCaseDiagram</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-327 1057.22,-327 1057.22,4 -4,4"/>
+<g id="clust1" class="cluster">
+<title>cluster_system</title>
+<polygon fill="lightyellow" stroke="black" points="55.22,-8 55.22,-260 871.22,-260 871.22,-8 55.22,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="463.22" y="-245.2" font-family="Times,serif" font-size="12.00">Food Ordering Mobile Application System</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_external</title>
+<polygon fill="lightgray" stroke="black" points="911.22,-185.6 911.22,-257.6 1045.22,-257.6 1045.22,-185.6 911.22,-185.6"/>
+<text xml:space="preserve" text-anchor="middle" x="978.22" y="-244.6" font-family="Times,serif" font-size="10.00">External Systems</text>
+</g>
+<!-- Customer -->
+<g id="node1" class="node">
+<title>Customer</title>
+<polygon fill="lightblue" stroke="black" points="70.44,-323 0,-323 0,-287 70.44,-287 70.44,-323"/>
+<text xml:space="preserve" text-anchor="middle" x="35.22" y="-300.8" font-family="Times,serif" font-size="14.00">Customer</text>
+</g>
+<!-- BrowseRestaurants -->
+<g id="node4" class="node">
+<title>BrowseRestaurants</title>
+<ellipse fill="white" stroke="black" cx="151.22" cy="-122.8" rx="88.01" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="151.22" y="-118.6" font-family="Times,serif" font-size="14.00">Browse Restaurants</text>
+</g>
+<!-- Customer&#45;&gt;BrowseRestaurants -->
+<g id="edge1" class="edge">
+<title>Customer-&gt;BrowseRestaurants</title>
+<path fill="none" stroke="black" d="M26.65,-286.71C13.39,-257.18 -7.74,-196.59 21.22,-158.8 28.19,-149.71 48.86,-142.45 71.74,-136.95"/>
+<polygon fill="black" stroke="black" points="72.26,-140.42 81.25,-134.81 70.72,-133.6 72.26,-140.42"/>
+</g>
+<!-- ViewMenu -->
+<g id="node5" class="node">
+<title>ViewMenu</title>
+<ellipse fill="white" stroke="black" cx="120.22" cy="-211.6" rx="56.9" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="120.22" y="-207.4" font-family="Times,serif" font-size="14.00">View Menu</text>
+</g>
+<!-- Customer&#45;&gt;ViewMenu -->
+<g id="edge2" class="edge">
+<title>Customer-&gt;ViewMenu</title>
+<path fill="none" stroke="black" d="M51.21,-286.81C64.19,-272.85 82.67,-252.97 97.24,-237.31"/>
+<polygon fill="black" stroke="black" points="99.6,-239.91 103.85,-230.21 94.47,-235.15 99.6,-239.91"/>
+</g>
+<!-- PlaceOrder -->
+<g id="node6" class="node">
+<title>PlaceOrder</title>
+<ellipse fill="white" stroke="black" cx="252.22" cy="-211.6" rx="56.88" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="252.22" y="-207.4" font-family="Times,serif" font-size="14.00">Place Order</text>
+</g>
+<!-- Customer&#45;&gt;PlaceOrder -->
+<g id="edge3" class="edge">
+<title>Customer-&gt;PlaceOrder</title>
+<path fill="none" stroke="black" d="M70.64,-297.25C102.06,-290.44 148.66,-278.29 186.22,-260 199.5,-253.53 212.95,-244.43 224.22,-235.93"/>
+<polygon fill="black" stroke="black" points="226.19,-238.83 231.92,-229.93 221.88,-233.31 226.19,-238.83"/>
+</g>
+<!-- MakePayment -->
+<g id="node7" class="node">
+<title>MakePayment</title>
+<ellipse fill="white" stroke="black" cx="461.22" cy="-122.8" rx="69.23" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="461.22" y="-118.6" font-family="Times,serif" font-size="14.00">Make Payment</text>
+</g>
+<!-- Customer&#45;&gt;MakePayment -->
+<g id="edge4" class="edge">
+<title>Customer-&gt;MakePayment</title>
+<path fill="none" stroke="black" d="M32.92,-286.51C30.61,-261.25 30.27,-214.42 54.22,-185.6 103.84,-125.89 256.35,-158.73 382.22,-140.8 388.12,-139.96 394.24,-138.93 400.35,-137.8"/>
+<polygon fill="black" stroke="black" points="400.63,-141.31 409.78,-135.95 399.29,-134.44 400.63,-141.31"/>
+</g>
+<!-- TrackOrder -->
+<g id="node8" class="node">
+<title>TrackOrder</title>
+<ellipse fill="white" stroke="black" cx="315.22" cy="-122.8" rx="58.49" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="315.22" y="-118.6" font-family="Times,serif" font-size="14.00">Track Order</text>
+</g>
+<!-- Customer&#45;&gt;TrackOrder -->
+<g id="edge5" class="edge">
+<title>Customer-&gt;TrackOrder</title>
+<path fill="none" stroke="black" d="M22.94,-286.61C19.79,-281.22 16.84,-275.09 15.22,-269 2.63,-221.59 -13.04,-193.9 21.22,-158.8 38.89,-140.69 223.26,-144.93 248.22,-140.8 252.62,-140.07 257.16,-139.2 261.7,-138.23"/>
+<polygon fill="black" stroke="black" points="262.46,-141.65 271.44,-136.02 260.91,-134.82 262.46,-141.65"/>
+</g>
+<!-- RestaurantOwner -->
+<g id="node2" class="node">
+<title>RestaurantOwner</title>
+<polygon fill="lightgreen" stroke="black" points="717.95,-323 600.49,-323 600.49,-287 717.95,-287 717.95,-323"/>
+<text xml:space="preserve" text-anchor="middle" x="659.22" y="-300.8" font-family="Times,serif" font-size="14.00">Restaurant Owner</text>
+</g>
+<!-- UpdateMenu -->
+<g id="node9" class="node">
+<title>UpdateMenu</title>
+<ellipse fill="white" stroke="black" cx="391.22" cy="-211.6" rx="63.87" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="391.22" y="-207.4" font-family="Times,serif" font-size="14.00">Update Menu</text>
+</g>
+<!-- RestaurantOwner&#45;&gt;UpdateMenu -->
+<g id="edge6" class="edge">
+<title>RestaurantOwner-&gt;UpdateMenu</title>
+<path fill="none" stroke="black" d="M600.39,-296.29C560.8,-289.77 508.03,-278.47 464.22,-260 449.24,-253.69 433.96,-244.31 421.28,-235.56"/>
+<polygon fill="black" stroke="black" points="423.54,-232.87 413.36,-229.93 419.48,-238.58 423.54,-232.87"/>
+</g>
+<!-- ViewOrders -->
+<g id="node10" class="node">
+<title>ViewOrders</title>
+<ellipse fill="white" stroke="black" cx="573.22" cy="-211.6" rx="100.07" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="573.22" y="-207.4" font-family="Times,serif" font-size="14.00">View Incoming Orders</text>
+</g>
+<!-- RestaurantOwner&#45;&gt;ViewOrders -->
+<g id="edge7" class="edge">
+<title>RestaurantOwner-&gt;ViewOrders</title>
+<path fill="none" stroke="black" d="M643.04,-286.81C630.07,-273.02 611.68,-253.47 597.02,-237.9"/>
+<polygon fill="black" stroke="black" points="599.76,-235.7 590.36,-230.82 594.66,-240.5 599.76,-235.7"/>
+</g>
+<!-- ProcessOrder -->
+<g id="node11" class="node">
+<title>ProcessOrder</title>
+<ellipse fill="white" stroke="black" cx="706.22" cy="-122.8" rx="65.47" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="706.22" y="-118.6" font-family="Times,serif" font-size="14.00">Process Order</text>
+</g>
+<!-- RestaurantOwner&#45;&gt;ProcessOrder -->
+<g id="edge8" class="edge">
+<title>RestaurantOwner-&gt;ProcessOrder</title>
+<path fill="none" stroke="black" d="M718.3,-299.98C774.46,-294.79 853.11,-283.46 872.22,-260 893.1,-234.36 891.09,-212.76 872.22,-185.6 851,-155.06 812.8,-139.59 778.38,-131.75"/>
+<polygon fill="black" stroke="black" points="779.35,-128.38 768.85,-129.78 777.93,-135.24 779.35,-128.38"/>
+</g>
+<!-- ManageRestaurant -->
+<g id="node13" class="node">
+<title>ManageRestaurant</title>
+<ellipse fill="white" stroke="black" cx="777.22" cy="-211.6" rx="85.85" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="777.22" y="-207.4" font-family="Times,serif" font-size="14.00">Manage Restaurant</text>
+</g>
+<!-- RestaurantOwner&#45;&gt;ManageRestaurant -->
+<g id="edge9" class="edge">
+<title>RestaurantOwner-&gt;ManageRestaurant</title>
+<path fill="none" stroke="black" d="M681.69,-286.59C700.13,-272.31 726.42,-251.95 746.75,-236.2"/>
+<polygon fill="black" stroke="black" points="748.67,-239.14 754.43,-230.25 744.38,-233.61 748.67,-239.14"/>
+</g>
+<!-- PaymentGateway -->
+<g id="node3" class="node">
+<title>PaymentGateway</title>
+<polygon fill="lightcoral" stroke="black" points="1037.34,-229.6 919.1,-229.6 919.1,-193.6 1037.34,-193.6 1037.34,-229.6"/>
+<text xml:space="preserve" text-anchor="middle" x="978.22" y="-207.4" font-family="Times,serif" font-size="14.00">Payment Gateway</text>
+</g>
+<!-- PaymentGateway&#45;&gt;MakePayment -->
+<g id="edge10" class="edge">
+<title>PaymentGateway-&gt;MakePayment</title>
+<path fill="none" stroke="black" d="M918.78,-195.21C904.56,-191.8 889.4,-188.37 875.22,-185.6 756.53,-162.39 617.19,-143.24 534.22,-132.68"/>
+<polygon fill="black" stroke="black" points="534.75,-129.22 524.39,-131.44 533.88,-136.16 534.75,-129.22"/>
+</g>
+<!-- ViewMenu&#45;&gt;BrowseRestaurants -->
+<g id="edge14" class="edge">
+<title>ViewMenu-&gt;BrowseRestaurants</title>
+<path fill="none" stroke="black" stroke-dasharray="1,5" d="M126.35,-193.45C130.56,-181.64 136.27,-165.67 141.15,-152.01"/>
+<polygon fill="black" stroke="black" points="144.43,-153.23 144.49,-142.64 137.83,-150.88 144.43,-153.23"/>
+<text xml:space="preserve" text-anchor="middle" x="172.95" y="-163" font-family="Times,serif" font-size="14.00">&lt;&lt;extend&gt;&gt;</text>
+</g>
+<!-- PlaceOrder&#45;&gt;MakePayment -->
+<g id="edge11" class="edge">
+<title>PlaceOrder-&gt;MakePayment</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M285.79,-196.72C296.08,-192.78 307.52,-188.72 318.22,-185.6 339.14,-179.5 345.77,-183.12 366.22,-175.6 387.15,-167.91 409.1,-156.21 426.61,-145.88"/>
+<polygon fill="black" stroke="black" points="428.32,-148.93 435.08,-140.77 424.71,-142.94 428.32,-148.93"/>
+<text xml:space="preserve" text-anchor="middle" x="437.82" y="-163" font-family="Times,serif" font-size="14.00">&lt;&lt;include&gt;&gt;</text>
+</g>
+<!-- PlaceOrder&#45;&gt;TrackOrder -->
+<g id="edge12" class="edge">
+<title>PlaceOrder-&gt;TrackOrder</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M264.37,-193.86C273.37,-181.46 285.83,-164.3 296.15,-150.07"/>
+<polygon fill="black" stroke="black" points="298.97,-152.15 302.01,-142.01 293.3,-148.04 298.97,-152.15"/>
+<text xml:space="preserve" text-anchor="middle" x="325.76" y="-163" font-family="Times,serif" font-size="14.00">&lt;&lt;include&gt;&gt;</text>
+</g>
+<!-- NotifyCustomer -->
+<g id="node12" class="node">
+<title>NotifyCustomer</title>
+<ellipse fill="white" stroke="black" cx="436.22" cy="-34" rx="76.22" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="436.22" y="-29.8" font-family="Times,serif" font-size="14.00">Notify Customer</text>
+</g>
+<!-- TrackOrder&#45;&gt;NotifyCustomer -->
+<g id="edge15" class="edge">
+<title>TrackOrder-&gt;NotifyCustomer</title>
+<path fill="none" stroke="black" stroke-dasharray="1,5" d="M337.41,-105.88C356.11,-92.47 383.1,-73.11 404.14,-58.01"/>
+<polygon fill="black" stroke="black" points="406.03,-60.96 412.12,-52.29 401.95,-55.28 406.03,-60.96"/>
+<text xml:space="preserve" text-anchor="middle" x="421.01" y="-74.2" font-family="Times,serif" font-size="14.00">&lt;&lt;extend&gt;&gt;</text>
+</g>
+<!-- ProcessOrder&#45;&gt;NotifyCustomer -->
+<g id="edge13" class="edge">
+<title>ProcessOrder-&gt;NotifyCustomer</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M664.92,-108.52C618.4,-93.57 542.6,-69.2 491.12,-52.65"/>
+<polygon fill="black" stroke="black" points="492.24,-49.33 481.65,-49.6 490.1,-56 492.24,-49.33"/>
+<text xml:space="preserve" text-anchor="middle" x="631.8" y="-74.2" font-family="Times,serif" font-size="14.00">&lt;&lt;include&gt;&gt;</text>
+</g>
+</g>
+</svg>

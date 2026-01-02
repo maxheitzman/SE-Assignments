@@ -1,0 +1,29 @@
+@startuml Borrow Book Sequence Diagram
+
+actor "Librarian" as l
+actor "Library Member" as m
+participant "Book" as b
+participant "Library Catalog" as cat
+participant "Inventory" as inv
+participant "Due Date" as du
+participant "Late Fee" as lf
+
+m -> cat: Search Books
+cat --> inv: Return search results
+inv --> du: Get due dates
+du --> lf: Calculate late fees
+lf --> b: Return book details
+
+m -> cat: Borrow Book
+cat --> inv: Check availability
+inv --> du: Get current date
+du --> b: Check due date
+b --> lf: Update late fee if overdue
+lf --> m: Send borrowing confirmation
+
+m -> cat: Get borrowing records
+cat --> inv: Return borrowing history
+inv --> b: Return borrowed books
+
+@enduml
+

@@ -1,0 +1,51 @@
+@startuml Library Management System - Class Diagram
+
+class Book {
+  - title: String
+  - author: String
+  - isbn: String
+  - publicationDate: Date
+  + toString(): String
+}
+
+class Member {
+  - id: Integer
+  - name: String
+  - email: String
+  - borrowingHistory: List<BorrowingRecord>
+  + toString(): String
+  + borrowBook(book: Book): void
+}
+
+class Librarian {
+  - id: Integer
+  - name: String
+  - email: String
+  - inventory: Inventory
+  + toString(): String
+  + addBook(book: Book): void
+}
+
+class BorrowingRecord {
+  - id: Integer
+  - book: Book
+  - member: Member
+  - dueDate: Date
+  - returnDate: Date
+  + toString(): String
+}
+
+class Inventory {
+  - books: List<Book>
+  + toString(): String
+}
+
+Librarian "1" --> "*" Book : manages
+Member "1" --> "*" BorrowingRecord : has
+BorrowingRecord "*" --> "1" Member : belongs to
+BorrowingRecord "*" --> "1" Book : references
+Librarian "1" --> "1" Inventory : manages
+Inventory "*" --> "1" Book : contains
+
+@enduml
+

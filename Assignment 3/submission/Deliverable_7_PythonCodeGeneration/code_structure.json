@@ -1,0 +1,50 @@
+{
+  "application": "Library Management System",
+  "classes": [
+    {
+      "name": "Book",
+      "attributes": ["title", "author", "publication_date", "is_available", "due_date", "late_fee"],
+      "methods": ["calculate_late_fee"]
+    },
+    {
+      "name": "Member",
+      "attributes": ["name", "email", "address", "borrowing_history"],
+      "methods": ["add_to_borrowing_history"]
+    },
+    {
+      "name": "Librarian",
+      "attributes": ["name", "email", "address", "book_catalog", "member_accounts"],
+      "methods": ["add_book_to_catalog", "add_member_account"]
+    },
+    {
+      "name": "BorrowingRecord",
+      "attributes": ["book", "member", "due_date", "is_borrowed"],
+      "methods": ["return_book"]
+    },
+    {
+      "name": "LibraryManagementSystem",
+      "attributes": ["librarians", "members", "books", "borrowing_records"],
+      "methods": [
+        "add_librarian",
+        "add_member",
+        "add_book_to_system",
+        "search_for_book",
+        "borrow_book",
+        "return_book",
+        "view_borrowing_records",
+        "generate_report"
+      ]
+    }
+  ],
+  "use_cases_implemented": [
+    "Add Book",
+    "Search Book",
+    "Borrow Book",
+    "Return Book",
+    "View Borrowing History",
+    "Generate Report"
+  ],
+  "main_function": true,
+  "demonstrates": "Complete application with all classes and use cases working together"
+}
+

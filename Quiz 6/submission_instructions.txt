@@ -1,0 +1,74 @@
+QUIZ 6 SUBMISSION INSTRUCTIONS
+===============================
+Author: Max Heitzman
+Course: Software Engineering
+Date: October 17, 2025
+
+DELIVERABLES CHECKLIST:
+=======================
+
+✅ 1. Agent Python Code (0.5 mark)
+   - File: food_ordering_agent.py
+   - Autogen AssistantAgent implementation
+
+✅ 2. Screenshot of Running Agent (0.1 mark)
+   - Take screenshot of terminal running the agent
+   - Must show "Max Heitzman" name in output
+   - Save as: agent_screenshot.png
+
+✅ 3. Agent Output Text File (0.1 mark)
+   - File: agent_output.txt
+   - Contains DOT code and use case specifications
+
+✅ 4. Use Case Diagram from Agent DOT Code (0.1 mark)
+   - Copy DOT code from agent_output.txt
+   - Paste into https://dreampuf.github.io/GraphvizOnline/
+   - Take screenshot of generated diagram
+   - Save as: agent_diagram_screenshot.png
+
+✅ 5. Manual Use Case Diagram (0.1 mark)
+   - File: manual_use_case_diagram.txt (contains DOT code)
+   - Copy DOT code from this file
+   - Paste into https://dreampuf.github.io/GraphvizOnline/
+   - Take screenshot of generated diagram
+   - Save as: manual_diagram_screenshot.png
+
+✅ 6. Design Justification (0.1 mark)
+   - File: design_justification.txt
+   - Explains why manual design is better
+
+STEPS TO COMPLETE:
+=================
+
+1. Take screenshot of agent running (showing your name)
+2. Copy DOT code from manual_use_case_diagram.txt
+3. Go to https://dreampuf.github.io/GraphvizOnline/
+4. Paste the DOT code and generate diagram
+5. Take screenshot of the generated diagram
+6. Add screenshots to this Quiz 6 folder
+7. Zip the entire Quiz 6 folder
+8. Submit the zip file
+
+FILES IN THIS FOLDER:
+=====================
+- food_ordering_agent.py
+- agent_output.txt
+- manual_use_case_diagram.txt
+- design_justification.txt
+- README.md
+- submission_instructions.txt (this file)
+- [Add your screenshots here]
+
+TOTAL MARKS: 1.0
+
+
+
+
+
+
+
+
+
+
+
+

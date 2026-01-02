@@ -1,0 +1,18 @@
+@startuml Search Book Sequence Diagram
+
+actor "Librarian" as l
+actor "Library Member" as m
+participant "Library Catalog" as cat
+participant "Inventory" as inv
+participant "Book" as b
+
+l -> cat: Search Books
+m -> cat: Search Books
+cat --> inv: Query inventory
+inv --> b: Get book details
+b --> cat: Return results
+cat --> l: Display results
+cat --> m: Display results
+
+@enduml
+

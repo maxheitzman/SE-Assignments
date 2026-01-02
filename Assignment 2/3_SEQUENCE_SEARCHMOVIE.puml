@@ -1,0 +1,11 @@
+@startuml
+skinparam background color-white
+skinparam frame shape-box
+skinparam frame border-width-1
+title SearchMovie Sequence Diagram
+participant Customer as c
+participant System as s
+c->>s: Request to search movie by title
+s->>c: Movie found, details returned
+@enduml
+

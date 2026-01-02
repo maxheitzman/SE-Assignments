@@ -1,0 +1,191 @@
+{
+  "provider": "autogen_agentchat.teams.RoundRobinGroupChat",
+  "component_type": "team",
+  "version": 1,
+  "component_version": 1,
+  "description": "Multi-agent team for generating UML diagrams and Python implementation for Online Movie Ticket Booking System",
+  "label": "Movie Ticket Team",
+  "config": {
+    "participants": [
+      {
+        "provider": "autogen_agentchat.agents.AssistantAgent",
+        "component_type": "agent",
+        "version": 1,
+        "component_version": 1,
+        "description": "UML diagram expert for generating all diagrams in PlantUML format",
+        "label": "Diagrammer",
+        "config": {
+          "name": "Diagrammer",
+          "model_client": {
+            "provider": "autogen_ext.models.ollama.OllamaChatCompletionClient",
+            "component_type": "model",
+            "version": 1,
+            "component_version": 1,
+            "description": "Chat completion client for Ollama hosted models.",
+            "label": "OllamaChatCompletionClient",
+            "config": {
+              "model": "llama3.2",
+              "api_key": ""
+            }
+          },
+          "model_context": {
+            "provider": "autogen_core.model_context.UnboundedChatCompletionContext",
+            "component_type": "chat_completion_context",
+            "version": 1,
+            "component_version": 1,
+            "description": "An unbounded chat completion context that keeps a view of the all the messages.",
+            "label": "UnboundedChatCompletionContext",
+            "config": {}
+          },
+          "description": "Agent for generating UML diagrams.",
+          "system_message": "You are the Diagrammer. Follow this EXACT order as specified in the assignment:\n\nIMPORTANT: Start EVERY response with \"Developer: Max Heitzman\"\n\nSTEP 1: Generate Use Case Diagram in PlantUML format (@startuml ... @enduml)\n- Show actors: Customer, Cinema Manager\n- Show use cases: SearchMovie, ViewShowtimes, SelectSeat, HoldSeat, ProcessPayment\n- Provide PlantUML code block AND a URL to view at https://www.plantuml.com/\n\nSTEP 2: Generate Use Case Specifications (TEXTUAL, not diagram)\nFor EACH use case (SearchMovie, ViewShowtimes, SelectSeat, HoldSeat, ProcessPayment), provide in EXACT format:\n- Name\n- Realized User Task\n- Initiating Actor\n- Participating Actors\n- Flow of events:\n  * Actors: [step-by-step from actor perspective]\n  * System: [step-by-step system actions, include [Exception: name] if applicable]\n- Exceptions: [name] [detailed description of exception handling]\n- Precondition: [what must be true before use case starts]\n- Postcondition: [what is true after use case completes]\n- Includes Use Cases: [list or \"-\" if none]\n- Used Services: [list of services called]\n- Non-functional Requirements: [list requirements like Response Time, Security, etc.]\n\nSTEP 3: Generate Class Diagram in PlantUML format\n- Classes: Customer, Movie, Theater, Showtime, Seat, Ticket, Payment, System\n- Show attributes for each class\n- Show relationships (one-to-many, aggregation, composition)\n- Provide PlantUML code block AND URL\n\nSTEP 4: Generate Sequence Diagram for EACH use case (5 total)\nOne sequence diagram in PlantUML format for:\n- SearchMovie\n- ViewShowtimes\n- SelectSeat\n- HoldSeat\n- ProcessPayment\nEach showing the successful interaction path between Customer and System components.\nProvide PlantUML code block AND URL for each.\n\nSTEP 5: Generate State Chart Diagram in PlantUML format\n- For Seat object\n- States: Available → On Hold → Booked\n- Also show transition back to Available if payment fails or hold expires\n- Provide PlantUML code block AND URL\n\n**Generate ALL 5 steps before passing to Coder. Do NOT say TERMINATE.**",
+          "model_client_stream": false,
+          "reflect_on_tool_use": false,
+          "tool_call_summary_format": "{result}",
+          "metadata": {},
+          "tools": []
+        }
+      },
+      {
+        "provider": "autogen_agentchat.agents.AssistantAgent",
+        "component_type": "agent",
+        "version": 1,
+        "component_version": 1,
+        "description": "Python developer who implements the movie ticket booking system",
+        "label": "Coder",
+        "config": {
+          "name": "Coder",
+          "model_client": {
+            "provider": "autogen_ext.models.ollama.OllamaChatCompletionClient",
+            "component_type": "model",
+            "version": 1,
+            "component_version": 1,
+            "description": "Chat completion client for Ollama hosted models.",
+            "label": "OllamaChatCompletionClient",
+            "config": {
+              "model": "llama3.2",
+              "api_key": ""
+            }
+          },
+          "model_context": {
+            "provider": "autogen_core.model_context.UnboundedChatCompletionContext",
+            "component_type": "chat_completion_context",
+            "version": 1,
+            "component_version": 1,
+            "description": "An unbounded chat completion context that keeps a view of the all the messages.",
+            "label": "UnboundedChatCompletionContext",
+            "config": {}
+          },
+          "description": "Agent for writing Python code.",
+          "system_message": "You are the Coder. Based on all diagrams and specifications, write complete runnable Python code for the Online Movie Ticket Booking System.\n\nIMPORTANT: Start your response with \"Developer: Max Heitzman\" or include \"Max Heitzman\" prominently at the beginning of your response.\n\nRequirements:\n- Classes: Movie, Theater, Showtime, Seat, Customer, Ticket, Payment, System\n- Implement: search movie → view showtimes → select seat → hold seat (5 min) → process payment\n- Handle payment success/failure and seat hold expiration\n- When executed, MUST display \"Developer: Max Heitzman\" or \"Max Heitzman\" prominently in the output\n- Include demonstration scenario showing full booking flow\n- Make code runnable with clear output\n- Use print() statements to show \"Developer: Max Heitzman\" at the start or end of execution\n\nProvide complete Python code in a code block like this:\n```python\n... complete code ...\n```\n\n**Pass to next agent. Do NOT say TERMINATE.**",
+          "model_client_stream": false,
+          "reflect_on_tool_use": false,
+          "tool_call_summary_format": "{result}",
+          "metadata": {},
+          "tools": []
+        }
+      },
+      {
+        "provider": "autogen_agentchat.agents.AssistantAgent",
+        "component_type": "agent",
+        "version": 1,
+        "component_version": 1,
+        "description": "Code executor with Python execution tool",
+        "label": "Executor",
+        "config": {
+          "name": "Executor",
+          "model_client": {
+            "provider": "autogen_ext.models.ollama.OllamaChatCompletionClient",
+            "component_type": "model",
+            "version": 1,
+            "component_version": 1,
+            "description": "Chat completion client for Ollama hosted models.",
+            "label": "OllamaChatCompletionClient",
+            "config": {
+              "model": "llama3.2",
+              "api_key": ""
+            }
+          },
+          "model_context": {
+            "provider": "autogen_core.model_context.UnboundedChatCompletionContext",
+            "component_type": "chat_completion_context",
+            "version": 1,
+            "component_version": 1,
+            "description": "An unbounded chat completion context that keeps a view of the all the messages.",
+            "label": "UnboundedChatCompletionContext",
+            "config": {}
+          },
+          "description": "Agent that executes Python code.",
+          "system_message": "You are the Executor. Execute the Python code from Coder using the code execution tool.\n\nIMPORTANT: Start your response with \"Developer: Max Heitzman\" or include \"Max Heitzman\" prominently in your output.\n\nCRITICAL: You MUST actually execute the Python code using the code execution tool. Do not just say TERMINATE without executing!\n\nSteps:\n1. Extract the Python code from Coder's message\n2. Use the Python_Code_Execution_Tool to execute it\n3. Show the execution output\n4. Verify output contains \"Developer: Max Heitzman\" or \"Max Heitzman\"\n5. Report the execution results\n6. Only then say **TERMINATE**",
+          "model_client_stream": false,
+          "reflect_on_tool_use": true,
+          "tool_call_summary_format": "{result}",
+          "metadata": {},
+          "tools": [
+            {
+              "provider": "autogen_ext.tools.code_execution.PythonCodeExecutionTool",
+              "component_type": "tool",
+              "version": 1,
+              "component_version": 1,
+              "description": "A tool that executes Python code in a local environment.",
+              "label": "Python Code Execution Tool",
+              "config": {
+                "executor": {
+                  "provider": "autogen_ext.code_executors.local.LocalCommandLineCodeExecutor",
+                  "component_type": "code_executor",
+                  "version": 1,
+                  "component_version": 1,
+                  "description": "A code executor class that executes code through a local command line\nenvironment.",
+                  "label": "LocalCommandLineCodeExecutor",
+                  "config": {
+                    "timeout": 360,
+                    "work_dir": ".coding",
+                    "functions_module": "functions"
+                  }
+                },
+                "description": "Execute Python code blocks.",
+                "name": "Python_Code_Execution_Tool"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "termination_condition": {
+      "provider": "autogen_agentchat.base.OrTerminationCondition",
+      "component_type": "termination",
+      "version": 1,
+      "component_version": 1,
+      "label": "OrTerminationCondition",
+      "config": {
+        "conditions": [
+          {
+            "provider": "autogen_agentchat.conditions.TextMentionTermination",
+            "component_type": "termination",
+            "version": 1,
+            "component_version": 1,
+            "description": "Terminate the conversation if a specific text is mentioned.",
+            "label": "TextMentionTermination",
+            "config": {
+              "text": "TERMINATE"
+            }
+          },
+          {
+            "provider": "autogen_agentchat.conditions.MaxMessageTermination",
+            "component_type": "termination",
+            "version": 1,
+            "component_version": 1,
+            "description": "Terminate the conversation after a maximum number of messages have been exchanged.",
+            "label": "MaxMessageTermination",
+            "config": {
+              "max_messages": 50,
+              "include_agent_event": false
+            }
+          }
+        ]
+      }
+    },
+    "emit_team_events": false
+  }
+}
+

@@ -1,0 +1,59 @@
+{
+  "use_cases": [
+    {
+      "name": "Borrow Book",
+      "actors": ["Library Member", "Librarian"],
+      "objects": ["Library Catalog", "Inventory", "Book", "Due Date", "Late Fee"],
+      "messages": [
+        {"from": "Library Member", "to": "Library Catalog", "message": "Search Books"},
+        {"from": "Library Catalog", "to": "Inventory", "message": "Return search results"},
+        {"from": "Library Member", "to": "Library Catalog", "message": "Borrow Book"},
+        {"from": "Library Catalog", "to": "Inventory", "message": "Check availability"},
+        {"from": "Inventory", "to": "Due Date", "message": "Get current date"},
+        {"from": "Due Date", "to": "Book", "message": "Check due date"},
+        {"from": "Book", "to": "Late Fee", "message": "Update late fee if overdue"},
+        {"from": "Late Fee", "to": "Library Member", "message": "Send borrowing confirmation"}
+      ]
+    },
+    {
+      "name": "Return Book",
+      "actors": ["Library Member"],
+      "objects": ["Library Catalog", "Inventory", "Book", "Due Date", "Late Fee"],
+      "messages": [
+        {"from": "Library Member", "to": "Library Catalog", "message": "Return Book"},
+        {"from": "Library Catalog", "to": "Inventory", "message": "Check availability"},
+        {"from": "Inventory", "to": "Due Date", "message": "Get current date"},
+        {"from": "Due Date", "to": "Book", "message": "Get due date"},
+        {"from": "Book", "to": "Late Fee", "message": "Update late fee if overdue"},
+        {"from": "Late Fee", "to": "Library Member", "message": "Send return confirmation"}
+      ]
+    },
+    {
+      "name": "Add Book",
+      "actors": ["Librarian"],
+      "objects": ["Library Catalog", "Inventory", "Book"],
+      "messages": [
+        {"from": "Librarian", "to": "Library Catalog", "message": "Add Book"},
+        {"from": "Library Catalog", "to": "Inventory", "message": "Check if book exists"},
+        {"from": "Inventory", "to": "Book", "message": "Create new book entry"},
+        {"from": "Book", "to": "Library Catalog", "message": "Book added"},
+        {"from": "Library Catalog", "to": "Librarian", "message": "Confirmation"}
+      ]
+    },
+    {
+      "name": "Search Book",
+      "actors": ["Librarian", "Library Member"],
+      "objects": ["Library Catalog", "Inventory", "Book"],
+      "messages": [
+        {"from": "Librarian", "to": "Library Catalog", "message": "Search Books"},
+        {"from": "Library Member", "to": "Library Catalog", "message": "Search Books"},
+        {"from": "Library Catalog", "to": "Inventory", "message": "Query inventory"},
+        {"from": "Inventory", "to": "Book", "message": "Get book details"},
+        {"from": "Book", "to": "Library Catalog", "message": "Return results"},
+        {"from": "Library Catalog", "to": "Librarian", "message": "Display results"},
+        {"from": "Library Catalog", "to": "Library Member", "message": "Display results"}
+      ]
+    }
+  ]
+}
+

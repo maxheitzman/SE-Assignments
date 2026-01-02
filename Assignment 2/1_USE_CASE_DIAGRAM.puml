@@ -1,0 +1,20 @@
+@startuml
+actor Customer
+actor CinemaManager
+
+useCase SearchMovie
+useCase ViewShowtimes
+useCase SelectSeat
+useCase HoldSeat
+useCase ProcessPayment
+
+Customer --> SearchMovie
+Customer --> ViewShowtimes
+Customer --> SelectSeat
+Customer --> HoldSeat
+Customer --> ProcessPayment
+
+CinemaManager --> SearchMovie
+CinemaManager --> ViewShowtimes
+@enduml
+
