@@ -41,6 +41,48 @@ This course covers software engineering principles, practices, and modern develo
 
 [View Assignment 3 →](./Assignment%203/)
 
+## 🎯 Quizzes & Projects
+
+### [Quiz 6: Food Ordering Use Case Analysis](./Quiz%206/)
+**Topic:** AI-assisted use case diagram generation and UML modeling
+
+- AutoGen AssistantAgent for use case analysis
+- DOT code generation for Graphviz
+- Manual refinement and UML compliance
+- Design justification and comparison
+
+[View Quiz 6 →](./Quiz%206/)
+
+### [Quiz 7: Multi-Agent Team Development](./Quiz%207/)
+**Topic:** Collaborative multi-agent system for software development
+
+- Design-Code-Execute team architecture
+- AutoGen Studio configuration
+- RoundRobinGroupChat pattern
+- Code generation and execution
+
+[View Quiz 7 →](./Quiz%207/)
+
+### [Quiz 8: Advanced Agent Workflow Patterns](./Quiz%208/)
+**Topic:** Complex workflow patterns with DiGraphBuilder and GraphFlow
+
+- Sequential, parallel, and join patterns
+- Data analysis pipeline
+- Graph-based agent orchestration
+- Statistical analysis workflow
+
+[View Quiz 8 →](./Quiz%208/)
+
+### [AgentSE: AI Agent Development Portfolio](./AgentSE/)
+**Topic:** Comprehensive collection of AI agents demonstrating progressive learning
+
+- Weather, Currency, Stock Price agents
+- Multi-tool agent systems
+- Food ordering use case analysis
+- Progressive complexity demonstration
+
+[View AgentSE →](./AgentSE/)
+
 ## 🛠️ Technologies Used
 
 - **Python 3.x**

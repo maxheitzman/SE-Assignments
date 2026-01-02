@@ -1,100 +1,306 @@
-# Food Ordering Use Case Analysis Project
+# AgentSE: AI Agent Development Portfolio
 
-**Author:** Max Heitzman  
-**Date:** October 17, 2025  
-**Course:** Software Engineering
+**Course:** Software Engineering (SE) - Fall 2025  
+**Author:** Max Heitzman
 
-## Project Overview
+## 📋 Overview
 
-This project demonstrates the development of an Autogen-based AssistantAgent for generating use case diagrams and specifications for a food ordering mobile application. The agent analyzes the given scenario and produces both DOT code for visualization and detailed use case specifications.
+AgentSE is a comprehensive collection of AI agents developed throughout the Software Engineering course. This portfolio demonstrates progressive learning and mastery of agentic AI development, from simple single-agent systems to complex multi-tool agents and collaborative workflows.
 
-## Scenario
+## 🎯 Portfolio Objectives
 
-A mobile app lets customers browse restaurants, view menus, place orders, and make payments using a credit card or mobile wallet. Restaurant owners can update their menu and see incoming orders. The system notifies customers when their order is ready.
+This collection showcases:
+- **Progressive Complexity:** From basic agents to advanced multi-tool systems
+- **Real-World Applications:** Currency conversion, weather, stock prices, food ordering
+- **Technical Mastery:** MCP protocol, tool integration, multi-agent collaboration
+- **Best Practices:** Code organization, documentation, error handling
 
-## Project Structure
+## 🤖 Agent Collection
+
+### 1. 🌤️ Weather Agent
+**File:** `weatherAgent.py`
+
+A simple agent that provides weather information using custom tools.
+
+**Features:**
+- Basic AssistantAgent implementation
+- Custom weather tool integration
+- Local LLM (Ollama) integration
+
+**Learning Outcomes:**
+- Introduction to AutoGen AssistantAgent
+- Tool creation and integration
+- Basic agent configuration
+
+### 2. 💱 Currency Agent
+**Directory:** `currency_agent/`
+
+A specialized agent for currency conversion with real-time exchange rates.
+
+**Features:**
+- Currency conversion functionality
+- Exchange rate lookups
+- Error handling for invalid currencies
+- Complete README documentation
+
+**Technical Details:**
+- Uses external APIs for exchange rates
+- Validates currency codes
+- Provides formatted output
+
+**Learning Outcomes:**
+- External API integration
+- Data validation
+- Error handling patterns
+
+### 3. 📈 Stock Price Agent
+**Directory:** `stock_price_agent/`
+
+An agent that retrieves and analyzes stock market data.
+
+**Features:**
+- Real-time stock price queries
+- Stock symbol validation
+- Market data analysis
+
+**Learning Outcomes:**
+- Financial data integration
+- Data parsing and formatting
+- User-friendly output design
+
+### 4. 🛠️ Multi-Tool Agent
+**Directory:** `multi_tool_agent/`
+
+A sophisticated agent demonstrating multiple tool integration.
+
+**Features:**
+- Multiple custom tools
+- Tool selection and execution
+- Complex task handling
+- Stock agent integration
+
+**Technical Details:**
+- Tool orchestration
+- Conditional tool usage
+- Result aggregation
+
+**Learning Outcomes:**
+- Multi-tool architecture
+- Tool composition patterns
+- Advanced agent configuration
+
+### 5. 🍔 Food Ordering Agent
+**File:** `food_ordering_agent.py`
+
+A use case analysis agent for food ordering applications (also in Quiz 6).
+
+**Features:**
+- Use case diagram generation (DOT format)
+- Use case specification creation
+- UML compliance
+- Graphviz visualization
+
+**Learning Outcomes:**
+- Software engineering analysis
+- UML diagram generation
+- Requirements specification
+
+### 6. 🎓 Quiz 1 Agent
+**Directory:** `quiz1/`
+
+Early course quiz agent demonstrating basic agent concepts.
+
+**Features:**
+- Basic agent structure
+- Simple tool integration
+- Learning foundation
+
+### 7. 🏠 Local Agent Chat - First Agent
+**File:** `Local_AgentChat_First_Agent.py`
+
+The first agent developed, demonstrating foundational concepts.
+
+**Features:**
+- Basic AssistantAgent setup
+- Local model configuration
+- Simple interaction patterns
+
+## 🏗️ Technical Architecture
+
+### Common Patterns
+
+All agents share these architectural patterns:
+
+1. **AssistantAgent Base**
+   - Consistent agent structure
+   - Standardized configuration
+   - Reusable patterns
+
+2. **Local LLM Integration**
+   - Ollama llama3.2 model
+   - No API costs
+   - Complete privacy
+
+3. **Tool-Based Architecture**
+   - Custom tool functions
+   - Tool registration
+   - Tool execution handling
+
+4. **Error Handling**
+   - Try-catch blocks
+   - Graceful degradation
+   - User-friendly error messages
+
+### Technology Stack
+
+- **Framework:** AutoGen AgentChat
+- **Model:** Ollama llama3.2 (local)
+- **Language:** Python 3.14
+- **Protocol:** MCP (Model Context Protocol)
+
+## 📁 Project Structure
 
 ```
 AgentSE/
-├── food_ordering_agent.py          # Main agent implementation
-├── agent_output.txt                 # Agent-generated output
-├── improved_dot_code.txt            # Improved DOT code
-├── manual_use_case_diagram.txt      # Manual use case diagram
-├── design_justification.txt        # Justification document
+├── weatherAgent.py                  # Weather information agent
+├── currency_agent/                  # Currency conversion agent
+│   ├── agent.py
+│   └── README.md
+├── stock_price_agent/                # Stock market agent
+│   └── agent.py
+├── multi_tool_agent/                 # Multi-tool agent
+│   ├── agent.py
+│   ├── stock_agent.py
+│   └── README.md
+├── food_ordering_agent.py            # Food ordering use case agent
+├── quiz1/                           # Quiz 1 agent
+│   ├── agent.py
+│   └── README.md
+├── Local_AgentChat_First_Agent.py   # First agent (learning)
+├── Quiz references/                 # Reference materials
 └── README.md                        # This file
 ```
 
-## Files Description
+## 🚀 Getting Started
 
-### 1. food_ordering_agent.py
-- Autogen AssistantAgent implementation
-- Uses Ollama local model (llama3.2)
-- Generates use case diagrams and specifications
-- Includes proper error handling and streaming
+### Prerequisites
 
-### 2. agent_output.txt
-- Complete output from the agent execution
-- Contains DOT code and use case specifications
-- Includes actor identification and relationships
+- Python 3.8+
+- Ollama installed with llama3.2 model
 
-### 3. improved_dot_code.txt
-- Corrected DOT code following UML conventions
-- Proper actor and use case representation
-- System boundary definition
+### Installation
 
-### 4. manual_use_case_diagram.txt
-- Manually designed use case diagram
-- Follows proper UML 2.0 standards
-- Includes complete use case coverage
-- Proper include/extend relationships
-
-### 5. design_justification.txt
-- Detailed comparison between agent and manual designs
-- Technical and business justification
-- UML standards compliance analysis
-
-## How to Run
-
-1. Install required dependencies:
 ```bash
-pip install autogen-agentchat autogen-ext ollama tiktoken
+# Install dependencies
+pip install autogen-agentchat autogen-ext[ollama]
+
+# Ensure Ollama is running
+ollama pull llama3.2
+ollama serve
 ```
 
-2. Run the agent:
+### Running an Agent
+
+Each agent can be run independently:
+
 ```bash
+# Weather Agent
+python weatherAgent.py
+
+# Currency Agent
+cd currency_agent
+python agent.py
+
+# Multi-Tool Agent
+cd multi_tool_agent
+python agent.py
+
+# Food Ordering Agent
 python food_ordering_agent.py
 ```
 
-3. Copy the DOT code to Graphviz Online:
-   - Visit: https://dreampuf.github.io/GraphvizOnline/
-   - Paste the DOT code
-   - Generate visualization
+## 💡 Key Learnings & Progression
 
-## Key Features
+### Learning Journey
 
-- **Local Model**: Uses Ollama with llama3.2 (no API costs)
-- **Streaming Output**: Real-time agent response streaming
-- **Tool Integration**: Custom tools for use case generation
-- **UML Compliance**: Manual design follows UML standards
-- **Complete Coverage**: All scenario requirements addressed
+1. **Foundation (Weather Agent)**
+   - Basic agent creation
+   - Simple tool integration
+   - Local LLM setup
 
-## Deliverables
+2. **External Integration (Currency Agent)**
+   - API integration
+   - Data validation
+   - Error handling
 
-✅ Agent Python code (0.5 mark)  
-✅ Screenshot of running agent with name (0.1 mark)  
-✅ Text file with agent output (0.1 mark)  
-✅ Use case diagram from agent DOT code (0.1 mark)  
-✅ Manual use case diagram (0.1 mark)  
-✅ Justification document (0.1 mark)  
+3. **Multi-Tool Systems (Multi-Tool Agent)**
+   - Tool orchestration
+   - Complex workflows
+   - Result aggregation
 
-## Technical Implementation
+4. **Software Engineering (Food Ordering Agent)**
+   - UML generation
+   - Requirements analysis
+   - Design documentation
 
-- **Framework**: Autogen AgentChat
-- **Model**: Ollama llama3.2 (local)
-- **Language**: Python 3.14
-- **Visualization**: Graphviz DOT language
-- **Standards**: UML 2.0 Use Case Diagrams
+### Technical Skills Demonstrated
 
-## Conclusion
+- ✅ **Agent Development:** Creating AI agents from scratch
+- ✅ **Tool Integration:** Custom tool design and implementation
+- ✅ **API Integration:** External service connectivity
+- ✅ **Error Handling:** Robust error management
+- ✅ **Code Organization:** Modular, reusable structure
+- ✅ **Documentation:** Comprehensive README files
+- ✅ **Local LLM:** Ollama integration and management
+- ✅ **MCP Protocol:** Model Context Protocol understanding
 
-This project successfully demonstrates the use of Autogen AssistantAgent for use case analysis while highlighting the importance of manual design review and UML standards compliance. The comparison between agent-generated and manually designed use case diagrams provides valuable insights into the current capabilities and limitations of AI-assisted software engineering tools.
+### Understanding Demonstrated
+
+This portfolio shows I can:
+- **Build agents from scratch** with proper architecture
+- **Integrate external services** through APIs
+- **Design multi-tool systems** effectively
+- **Handle errors gracefully** in production scenarios
+- **Organize code** for maintainability
+- **Document projects** comprehensively
+- **Progress from simple to complex** systems
+- **Apply software engineering principles** to AI development
+
+## 🎓 Educational Value
+
+### Progressive Complexity
+
+The agents demonstrate increasing complexity:
+- **Simple:** Single tool, basic functionality
+- **Intermediate:** Multiple tools, external APIs
+- **Advanced:** Multi-agent collaboration, complex workflows
+
+### Real-World Applications
+
+Each agent solves a real-world problem:
+- **Weather:** Information retrieval
+- **Currency:** Financial calculations
+- **Stock:** Market data analysis
+- **Food Ordering:** Software design analysis
+
+### Best Practices
+
+All agents follow:
+- Clean code principles
+- Proper error handling
+- Comprehensive documentation
+- Modular architecture
+
+## 📚 Resources
+
+- [AutoGen Documentation](https://microsoft.github.io/autogen/)
+- [Ollama Documentation](https://ollama.ai/)
+- [MCP Protocol](https://modelcontextprotocol.io/)
+
+## 👤 Author
+
+**Max Heitzman**
+
+---
+
+*AgentSE portfolio - Software Engineering (SE) - Fall 2025*
